@@ -22,5 +22,9 @@ def save_winner():
     else:
         return jsonify({"seccess": False}), 500
 
+@app.route('/winners', methods=['GET'])
+def get_winners():
+    return render_template('winners.html', winners = Winner.get_all())
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5004)

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 
- {% include 'header.html' %}
+ {% include 'header.html' %} 
 <body>
 
 
@@ -170,10 +170,4 @@ window.IMG_BAD = "{{ url_for('static', filename='images/cheems_bad.png') }}"
   </div> 
 </div>
  
- 
-  <script src="{{ url_for('static', filename='js/plugins.js') }}" defer></script>
- <script src="{{ url_for('static', filename='js/theme.js') }}" defer></script>
-  <script src="{{ url_for('static', filename='js/cheems.js') }}" defer></script>
-</body>
-
-</html>
+{% include 'footer.html' %}
