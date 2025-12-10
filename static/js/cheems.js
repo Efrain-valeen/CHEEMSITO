@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded",() =>{
 
     document.getElementById("btn-save").addEventListener("click", savewinner)
 
-    const randomNumber=Math.floor(Math.random() *14)+1; 
+    let randomNumber=Math.floor(Math.random() *14)+1; 
 
     //TODO: Eliminar antes de publicar
     console.debug("Número Ranmdom:" + randomNumber) //Se nuestra en consola 
@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded",() =>{
         const email = document.getElementById("email").value.trim();
         const phrase= document.getElementById("phrase").value.trim();
 
-        if(!name || !email){
+        if(!name || !email || !phrase){
             alert("porfavor completa todos los campos");
             return;
         }
@@ -92,4 +92,28 @@ document.addEventListener("DOMContentLoaded",() =>{
 
 
     }
+
+    function resetGame() {
+
+    // Reestablece las imagenes 
+    imagenes.forEach(img => {
+        img.src = "/static/images/cheems_question.png";
+        img.style.pointerEvents = "auto";
+    });
+
+    // Vacia las cartas 
+    clickCards.clear();
+
+    // Crear un nuevo numero random para el juego
+    randomNumber = Math.floor(Math.random() * 14) + 1;
+
+    //TODO: Eliminar antes de publicar
+    console.debug("Nuevo número random: " + randomNumber);// se muestra nuevo numero random en la consola 
+
+}
+
+document.getElementById("restartBtn").addEventListener("click", () => {
+    resetGame();
+});
+
 });

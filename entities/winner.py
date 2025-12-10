@@ -11,7 +11,8 @@ class Winner:
         try:
             connection = get_connection()
             cursor = connection.cursor()
-
+            
+            ##determinar fecha y hora del server
             #consulta parametrizada
             query = "INSERT INTO winners(name, email, phrase) VALUES (%s,%s,%s)"
             cursor.execute(query, (self.name, self.email, self.phrase))
